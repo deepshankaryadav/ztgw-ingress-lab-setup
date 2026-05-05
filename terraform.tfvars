@@ -8,8 +8,6 @@ environment  = "dev"
 
 # ── Network ──────────────────────────────────────────────────────────────────
 vpc_cidr           = "10.202.0.0/16"
-availability_zones = ["eu-west-3a", "eu-west-3b"]
-
 # 2 public subnets — one per AZ
 public_subnet_cidrs = ["10.202.1.0/24", "10.202.2.0/24"]
 

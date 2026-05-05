@@ -39,16 +39,6 @@ variable "vpc_cidr" {
   default     = "10.0.0.0/16"
 }
 
-variable "availability_zones" {
-  description = "List of two AZs to spread resources across"
-  type        = list(string)
-  default     = ["us-east-1a", "us-east-1b"]
-
-  validation {
-    condition     = length(var.availability_zones) == 2
-    error_message = "Exactly 2 availability zones are required."
-  }
-}
 
 variable "public_subnet_cidrs" {
   description = "CIDR blocks for the 2 public subnets (one per AZ)"

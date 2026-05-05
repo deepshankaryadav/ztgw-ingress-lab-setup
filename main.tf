@@ -1,4 +1,17 @@
 # ─────────────────────────────────────────────────────────────────────────────
+# Availability Zones — resolved at plan time from the configured region
+# ─────────────────────────────────────────────────────────────────────────────
+data "aws_availability_zones" "available" {
+  state = "available"
+}
+
+locals {
+  # Use the first N available AZs in the region, where N = number of public
+  # subnet CIDRs supplied. This keeps AZ count in sync with the subnet lists.
+  azs = slice(data.aws_availability_zones.available.names, 0, length(var.public_subnet_cidrs))
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
 # EC2 Key Pair — uploads the local public key to AWS
 # ─────────────────────────────────────────────────────────────────────────────
 resource "aws_key_pair" "main" {
@@ -32,7 +45,7 @@ module "subnets" {
   project_name         = var.project_name
   environment          = var.environment
   vpc_id               = module.vpc.vpc_id
-  availability_zones   = var.availability_zones
+  availability_zones   = local.azs
   public_subnet_cidrs  = var.public_subnet_cidrs
   private_subnet_cidrs = var.private_subnet_cidrs
   tags                 = var.tags
@@ -81,7 +94,7 @@ module "gwlb_endpoints" {
   project_name          = var.project_name
   environment           = var.environment
   vpc_id                = module.vpc.vpc_id
-  subnet_az_map         = zipmap(var.availability_zones, module.subnets.private_gwlb_subnet_ids)
+  subnet_az_map         = zipmap(local.azs, module.subnets.private_gwlb_subnet_ids)
   endpoint_service_name = var.gwlb_endpoint_service_name
   tags                  = var.tags
 }
@@ -101,7 +114,7 @@ module "routing" {
   public_subnet_cidrs     = module.subnets.public_subnet_cidrs
   private_app_subnet_ids  = module.subnets.private_app_subnet_ids
   private_gwlb_subnet_ids = module.subnets.private_gwlb_subnet_ids
-  gwlb_endpoint_ids       = [for az in var.availability_zones : module.gwlb_endpoints.endpoint_ids[az]]
+  gwlb_endpoint_ids       = [for az in local.azs : module.gwlb_endpoints.endpoint_ids[az]]
   tags                    = var.tags
 }
 
@@ -114,7 +127,7 @@ module "ec2" {
 
   project_name       = var.project_name
   environment        = var.environment
-  subnet_az_map      = zipmap(var.availability_zones, module.subnets.private_app_subnet_ids)
+  subnet_az_map      = zipmap(local.azs, module.subnets.private_app_subnet_ids)
   ec2_sg_id          = module.security_groups.ec2_sg_id
   target_group_arn   = module.alb.target_group_arn
   instance_type      = var.instance_type
