@@ -92,10 +92,8 @@ resource "aws_instance" "bastion" {
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.bastion.id]
   iam_instance_profile   = aws_iam_instance_profile.bastion.name
-  key_name               = var.key_name
-
-  # Public subnet has map_public_ip_on_launch = true, so a public IP is
-  # assigned automatically — no EIP needed for a lab bastion.
+  key_name                    = var.key_name
+  associate_public_ip_address = true
 
   root_block_device {
     volume_type           = "gp3"

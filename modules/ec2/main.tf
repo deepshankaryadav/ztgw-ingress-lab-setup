@@ -2,7 +2,6 @@
 # Module: ec2
 # Creates:
 #   - Data source: latest Ubuntu 22.04 LTS AMI (Canonical)
-#   - Data source: subnet details (for AZ lookup)
 #   - 2 EC2 instances (one per private-app subnet / AZ)
 #   - Target Group attachments (registers instances with ALB TG)
 ########################################################################

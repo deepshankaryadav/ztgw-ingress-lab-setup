@@ -28,8 +28,8 @@ variable "public_subnet_cidrs" {
   type        = list(string)
 
   validation {
-    condition     = length(var.public_subnet_cidrs) == 2
-    error_message = "Exactly 2 public subnet CIDRs are required (one per AZ)."
+    condition     = length(var.public_subnet_cidrs) >= 2
+    error_message = "At least 2 public subnet CIDRs are required (one per AZ)."
   }
 }
 
@@ -38,8 +38,8 @@ variable "gwlb_endpoint_ids" {
   type        = list(string)
 
   validation {
-    condition     = length(var.gwlb_endpoint_ids) == 2
-    error_message = "Exactly 2 GWLB endpoint IDs are required (one per AZ)."
+    condition     = length(var.gwlb_endpoint_ids) >= 2
+    error_message = "At least 2 GWLB endpoint IDs are required (one per AZ)."
   }
 }
 

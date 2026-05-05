@@ -23,21 +23,6 @@ module "ssh_key" {
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Bastion Host — Ubuntu t3.micro in public-subnet-1; SSH via ./ssh_key
-# ─────────────────────────────────────────────────────────────────────────────
-module "bastion" {
-  source = "./modules/bastion"
-
-  project_name      = var.project_name
-  environment       = var.environment
-  vpc_id            = module.vpc.vpc_id
-  subnet_id         = module.subnets.public_subnet_ids[0]
-  key_name          = module.ssh_key.key_name
-  ssh_allowed_cidrs = var.bastion_ssh_allowed_cidrs
-  tags              = var.tags
-}
-
-# ─────────────────────────────────────────────────────────────────────────────
 # VPC + Internet Gateway
 # ─────────────────────────────────────────────────────────────────────────────
 module "vpc" {
@@ -130,6 +115,26 @@ module "routing" {
   private_gwlb_subnet_ids = module.subnets.private_gwlb_subnet_ids
   gwlb_endpoint_ids       = [for az in local.azs : module.gwlb_endpoints.endpoint_ids[az]]
   tags                    = var.tags
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Bastion Host — Ubuntu t3.micro in public-subnet-1; SSH via ./ssh_key
+# NOTE: public subnet RT routes 0.0.0.0/0 → GWLB endpoint. The bastion's
+# outbound traffic (including SSH responses) also traverses the GWLB. The
+# bastion will not be reachable until the GWLB endpoints are accepted and
+# routes are in place. Use the two-phase apply if endpoints require manual
+# acceptance by the remote service owner.
+# ─────────────────────────────────────────────────────────────────────────────
+module "bastion" {
+  source = "./modules/bastion"
+
+  project_name      = var.project_name
+  environment       = var.environment
+  vpc_id            = module.vpc.vpc_id
+  subnet_id         = module.subnets.public_subnet_ids[0]
+  key_name          = module.ssh_key.key_name
+  ssh_allowed_cidrs = var.bastion_ssh_allowed_cidrs
+  tags              = var.tags
 }
 
 # ─────────────────────────────────────────────────────────────────────────────

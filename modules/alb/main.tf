@@ -13,7 +13,8 @@ resource "aws_lb" "main" {
   security_groups    = [var.alb_sg_id]
   subnets            = var.public_subnet_ids
 
-  enable_deletion_protection = var.enable_deletion_protection
+  enable_deletion_protection   = var.enable_deletion_protection
+  drop_invalid_header_fields   = true
 
   # Access logs (enable in production)
   # access_logs {

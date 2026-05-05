@@ -35,12 +35,12 @@ output "private_gwlb_subnet_ids" {
 # GWLB Endpoints
 # ─────────────────────────────────────────────────────────────────────────────
 output "gwlb_endpoint_ids" {
-  description = "Map of subnet ID → GWLB endpoint ID"
+  description = "Map of AZ name → GWLB endpoint ID"
   value       = module.gwlb_endpoints.endpoint_ids
 }
 
 output "gwlb_endpoint_states" {
-  description = "Map of subnet ID → GWLB endpoint state (pendingAcceptance | available)"
+  description = "Map of AZ name → GWLB endpoint state (pendingAcceptance | available)"
   value       = module.gwlb_endpoints.endpoint_states
 }
 
@@ -76,9 +76,6 @@ output "target_group_arn" {
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
-# EC2
-# ─────────────────────────────────────────────────────────────────────────────
-# ─────────────────────────────────────────────────────────────────────────────
 # Bastion
 # ─────────────────────────────────────────────────────────────────────────────
 output "bastion_public_ip" {
@@ -101,6 +98,9 @@ output "ssh_private_key_path" {
   value       = module.ssh_key.private_key_path
 }
 
+# ─────────────────────────────────────────────────────────────────────────────
+# EC2
+# ─────────────────────────────────────────────────────────────────────────────
 output "ec2_instance_ids" {
   description = "IDs of the 2 NGINX EC2 instances"
   value       = module.ec2.instance_ids
