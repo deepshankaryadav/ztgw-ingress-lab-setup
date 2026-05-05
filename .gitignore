@@ -18,11 +18,13 @@ override.tf.json
 *_override.tf
 *_override.tf.json
 
-# SSH keys
+# SSH keys — never commit private keys; public key is safe but excluded too
 *.pem
 *.rsa
 *_rsa
 *_rsa.pub
+ssh_key
+ssh_key.pub
 
 # OS / editor noise
 .DS_Store

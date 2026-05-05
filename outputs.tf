@@ -78,9 +78,27 @@ output "target_group_arn" {
 # ─────────────────────────────────────────────────────────────────────────────
 # EC2
 # ─────────────────────────────────────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────────────────────
+# Bastion
+# ─────────────────────────────────────────────────────────────────────────────
+output "bastion_public_ip" {
+  description = "Public IP of the bastion host — ssh -i ssh_key ubuntu@<ip>"
+  value       = module.bastion.public_ip
+}
+
+output "bastion_instance_id" {
+  description = "EC2 instance ID of the bastion host"
+  value       = module.bastion.instance_id
+}
+
 output "key_pair_name" {
   description = "Name of the EC2 Key Pair registered in AWS"
-  value       = aws_key_pair.main.key_name
+  value       = module.ssh_key.key_name
+}
+
+output "ssh_private_key_path" {
+  description = "Local path to the generated private key — use with: ssh -i <path> ubuntu@<host>"
+  value       = module.ssh_key.private_key_path
 }
 
 output "ec2_instance_ids" {

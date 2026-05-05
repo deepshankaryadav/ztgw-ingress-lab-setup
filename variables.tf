@@ -71,9 +71,15 @@ variable "private_subnet_cidrs" {
 # Security
 # ─────────────────────────────────────────────────────────────────────────────
 variable "ssh_allowed_cidrs" {
-  description = "CIDR ranges allowed to SSH into EC2 instances (e.g. bastion or VPN)"
+  description = "CIDR ranges allowed to SSH into private EC2 instances (e.g. bastion or VPN)"
   type        = list(string)
   default     = ["10.0.0.0/8"]
+}
+
+variable "bastion_ssh_allowed_cidrs" {
+  description = "CIDRs allowed to SSH to the bastion host. Restrict to your IP in production."
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -85,11 +91,6 @@ variable "instance_type" {
   default     = "t3.micro"
 }
 
-variable "public_key_path" {
-  description = "Path to the SSH public key file to register as an EC2 Key Pair"
-  type        = string
-  default     = "~/.ssh/id_rsa.pub"
-}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # GWLB Endpoints

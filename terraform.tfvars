@@ -23,9 +23,11 @@ private_subnet_cidrs = [
 # Restrict to your bastion host or VPN CIDR in production
 ssh_allowed_cidrs = ["10.202.0.0/16"]
 
+# Restrict to your public IP in production (e.g. ["203.0.113.5/32"])
+bastion_ssh_allowed_cidrs = ["0.0.0.0/0"]
+
 # ── EC2 ──────────────────────────────────────────────────────────────────────
 instance_type   = "t3.micro"
-public_key_path = "../ss_id_rsa.pub"
 
 # ── GWLB Endpoints ───────────────────────────────────────────────────────────
 # Endpoint service name from the remote AWS account hosting the GWLB
