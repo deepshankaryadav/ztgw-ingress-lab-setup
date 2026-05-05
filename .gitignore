@@ -1,0 +1,32 @@
+# Terraform state — contains sensitive resource IDs and may contain secrets
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+
+# Terraform working directory (provider binaries, plan cache)
+.terraform/
+
+# Crash log
+crash.log
+crash.*.log
+
+# Sensitive variable files — never commit
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# SSH keys
+*.pem
+*.rsa
+*_rsa
+*_rsa.pub
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
