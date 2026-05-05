@@ -42,7 +42,7 @@ resource "aws_subnet" "private" {
 }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   common_tags = merge(var.tags, {
     Module = "subnets"

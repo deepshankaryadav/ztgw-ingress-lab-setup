@@ -1,4 +1,14 @@
 # ─────────────────────────────────────────────────────────────────────────────
+# Random suffix — 5-char lowercase alphanumeric, stable across applies
+# Appended to every resource name to avoid collisions between deployments.
+# ─────────────────────────────────────────────────────────────────────────────
+resource "random_string" "suffix" {
+  length  = 5
+  upper   = false
+  special = false
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Availability Zones — resolved at plan time from the configured region
 # ─────────────────────────────────────────────────────────────────────────────
 data "aws_availability_zones" "available" {
@@ -6,6 +16,7 @@ data "aws_availability_zones" "available" {
 }
 
 locals {
+  suffix = random_string.suffix.result
   # Use the first N available AZs in the region, where N = number of public
   # subnet CIDRs supplied. This keeps AZ count in sync with the subnet lists.
   azs = slice(data.aws_availability_zones.available.names, 0, length(var.public_subnet_cidrs))
@@ -19,6 +30,7 @@ module "ssh_key" {
 
   project_name = var.project_name
   environment  = var.environment
+  suffix       = local.suffix
   tags         = var.tags
 }
 
@@ -30,6 +42,7 @@ module "vpc" {
 
   project_name     = var.project_name
   environment      = var.environment
+  suffix           = local.suffix
   vpc_cidr         = var.vpc_cidr
   enable_flow_logs = true
   tags             = var.tags
@@ -43,6 +56,7 @@ module "subnets" {
 
   project_name         = var.project_name
   environment          = var.environment
+  suffix               = local.suffix
   vpc_id               = module.vpc.vpc_id
   availability_zones   = local.azs
   public_subnet_cidrs  = var.public_subnet_cidrs
@@ -58,6 +72,7 @@ module "security_groups" {
 
   project_name      = var.project_name
   environment       = var.environment
+  suffix            = local.suffix
   vpc_id            = module.vpc.vpc_id
   ssh_allowed_cidrs = var.ssh_allowed_cidrs
   tags              = var.tags
@@ -71,6 +86,7 @@ module "alb" {
 
   project_name               = var.project_name
   environment                = var.environment
+  suffix                     = local.suffix
   vpc_id                     = module.vpc.vpc_id
   public_subnet_ids          = module.subnets.public_subnet_ids
   alb_sg_id                  = module.security_groups.alb_sg_id
@@ -92,6 +108,7 @@ module "gwlb_endpoints" {
 
   project_name          = var.project_name
   environment           = var.environment
+  suffix                = local.suffix
   vpc_id                = module.vpc.vpc_id
   subnet_az_map         = zipmap(local.azs, module.subnets.private_gwlb_subnet_ids)
   endpoint_service_name = var.gwlb_endpoint_service_name
@@ -107,6 +124,7 @@ module "routing" {
 
   project_name            = var.project_name
   environment             = var.environment
+  suffix                  = local.suffix
   vpc_id                  = module.vpc.vpc_id
   igw_id                  = module.vpc.igw_id
   public_subnet_ids       = module.subnets.public_subnet_ids
@@ -130,6 +148,7 @@ module "bastion" {
 
   project_name      = var.project_name
   environment       = var.environment
+  suffix            = local.suffix
   vpc_id            = module.vpc.vpc_id
   subnet_id         = module.subnets.public_subnet_ids[0]
   key_name          = module.ssh_key.key_name
@@ -146,6 +165,7 @@ module "ec2" {
 
   project_name       = var.project_name
   environment        = var.environment
+  suffix             = local.suffix
   subnet_az_map      = zipmap(local.azs, module.subnets.private_app_subnet_ids)
   ec2_sg_id          = module.security_groups.ec2_sg_id
   target_group_arn   = module.alb.target_group_arn

@@ -7,7 +7,7 @@
 ########################################################################
 
 resource "aws_lb" "main" {
-  name               = "${local.prefix}-alb"
+  name               = local.prefix   # no component suffix — prefix+suffix already uses ~29 chars, "-alb" would exceed the 32-char limit
   internal           = false
   load_balancer_type = "application"
   security_groups    = [var.alb_sg_id]
@@ -24,8 +24,15 @@ resource "aws_lb" "main" {
   # }
 
   tags = merge(local.common_tags, {
-    Name = "${local.prefix}-alb"
+    Name = "${local.prefix}-alb"   # tag carries the descriptive label
   })
+
+  lifecycle {
+    precondition {
+      condition     = length(local.prefix) <= 32
+      error_message = "ALB name '${local.prefix}' exceeds the AWS 32-character limit. Shorten project_name or environment."
+    }
+  }
 }
 
 # ── Target Group ─────────────────────────────────────────────────────
@@ -101,7 +108,7 @@ resource "aws_lb_listener" "http" {
 # }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   common_tags = merge(var.tags, {
     Module = "alb"

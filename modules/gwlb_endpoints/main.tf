@@ -24,7 +24,7 @@ resource "aws_vpc_endpoint" "gwlb" {
 }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   common_tags = merge(var.tags, {
     Module = "gwlb_endpoints"

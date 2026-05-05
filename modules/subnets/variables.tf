@@ -13,6 +13,11 @@ variable "vpc_id" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Random 5-char alphanumeric suffix appended to all resource names"
+  type        = string
+}
+
 variable "availability_zones" {
   description = "List of 2 AZs"
   type        = list(string)

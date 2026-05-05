@@ -1,6 +1,11 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # Network
 # ─────────────────────────────────────────────────────────────────────────────
+output "deployment_suffix" {
+  description = "Random 5-char suffix appended to every resource name in this deployment"
+  value       = local.suffix
+}
+
 output "vpc_id" {
   description = "The ID of the VPC"
   value       = module.vpc.vpc_id

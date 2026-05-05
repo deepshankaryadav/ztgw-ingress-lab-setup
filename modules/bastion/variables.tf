@@ -8,6 +8,11 @@ variable "environment" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Random 5-char alphanumeric suffix appended to all resource names"
+  type        = string
+}
+
 variable "vpc_id" {
   description = "ID of the VPC to place the bastion security group in"
   type        = string

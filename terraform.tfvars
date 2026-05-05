@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 aws_region   = "eu-west-3"
-project_name = "ztg-ingress-testing"
+project_name = "ss-ztg-in"
 environment  = "dev"
 
 # ── Network ──────────────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ instance_type   = "t3.micro"
 
 # ── GWLB Endpoints ───────────────────────────────────────────────────────────
 # Endpoint service name from the remote AWS account hosting the GWLB
-gwlb_endpoint_service_name = "com.amazonaws.vpce.<Name>"
+gwlb_endpoint_service_name = "com.amazonaws.vpce.eu-west-3.<name>"
 
 # ── ALB ──────────────────────────────────────────────────────────────────────
 enable_alb_deletion_protection = false

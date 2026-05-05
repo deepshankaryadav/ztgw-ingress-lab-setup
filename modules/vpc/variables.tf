@@ -8,6 +8,11 @@ variable "environment" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Random 5-char alphanumeric suffix appended to all resource names"
+  type        = string
+}
+
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
   type        = string

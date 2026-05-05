@@ -29,7 +29,8 @@ data "aws_ami" "ubuntu" {
 
 # ── IAM Role for EC2 (SSM Session Manager — no bastion needed) ────────
 resource "aws_iam_role" "ec2" {
-  name = "${local.prefix}-ec2-role"
+  name                  = "${local.prefix}-ec2-role"
+  force_detach_policies = true
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -100,15 +101,15 @@ resource "aws_instance" "nginx" {
 
 # ── Register instances with the ALB Target Group ──────────────────────
 resource "aws_lb_target_group_attachment" "nginx" {
-  for_each = aws_instance.nginx
+  for_each = local.instance_map   # AZ keys are static — safe for for_each
 
   target_group_arn = var.target_group_arn
-  target_id        = each.value.id
+  target_id        = aws_instance.nginx[each.key].id
   port             = 80
 }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   # Map of AZ → { subnet_id, index } — AZ keys are static so for_each is plan-time stable.
   instance_map = {

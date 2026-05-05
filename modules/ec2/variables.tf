@@ -8,6 +8,11 @@ variable "environment" {
   type        = string
 }
 
+variable "suffix" {
+  description = "Random 5-char alphanumeric suffix appended to all resource names"
+  type        = string
+}
+
 variable "subnet_az_map" {
   description = "Map of AZ name → subnet ID for EC2 placement (one instance per AZ)"
   type        = map(string)

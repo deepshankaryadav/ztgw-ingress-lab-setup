@@ -61,7 +61,8 @@ resource "aws_vpc_security_group_egress_rule" "bastion_all_out" {
 
 # ── IAM Role (SSM) ────────────────────────────────────────────────────
 resource "aws_iam_role" "bastion" {
-  name = "${local.prefix}-bastion-role"
+  name                  = "${local.prefix}-bastion-role"
+  force_detach_policies = true
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -119,7 +120,7 @@ resource "aws_instance" "bastion" {
 }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   common_tags = merge(var.tags, {
     Module = "bastion"

@@ -94,7 +94,7 @@ resource "aws_vpc_security_group_egress_rule" "ec2_all_out" {
 }
 
 locals {
-  prefix = "${var.project_name}-${var.environment}"
+  prefix = "${var.project_name}-${var.environment}-${var.suffix}"
 
   common_tags = merge(var.tags, {
     Module = "security_groups"
