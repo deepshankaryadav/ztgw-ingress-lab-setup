@@ -3,7 +3,7 @@
 # ─────────────────────────────────────────────────────────────────────────────
 
 aws_region   = "eu-west-3"
-project_name = "ss-ztg-ingress-testing"
+project_name = "ztg-ingress-testing"
 environment  = "dev"
 
 # ── Network ──────────────────────────────────────────────────────────────────
@@ -31,13 +31,12 @@ instance_type   = "t3.micro"
 
 # ── GWLB Endpoints ───────────────────────────────────────────────────────────
 # Endpoint service name from the remote AWS account hosting the GWLB
-gwlb_endpoint_service_name = "com.amazonaws.vpce.eu-west-3.vpce-svc-02b3b0eef1a08f446"
+gwlb_endpoint_service_name = "com.amazonaws.vpce.<Name>"
 
 # ── ALB ──────────────────────────────────────────────────────────────────────
 enable_alb_deletion_protection = false
 
 # ── Extra tags ───────────────────────────────────────────────────────────────
 tags = {
-  Owner       = "ssingla@zscaler.com"
-  team        =  "ZMS-PM-Team"
+  Owner       = ""
 }
