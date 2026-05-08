@@ -15,11 +15,25 @@ data "aws_availability_zones" "available" {
   state = "available"
 }
 
+# The remote GWLB endpoint service is only exposed in a subset of the region's
+# AZs. We must place GWLB VPC endpoints (and therefore their paired subnets)
+# only in AZs the service supports — otherwise CreateVpcEndpoint fails.
+data "aws_vpc_endpoint_service" "gwlb" {
+  service_name = var.gwlb_endpoint_service_name
+}
+
 locals {
   suffix = random_string.suffix.result
-  # Use the first N available AZs in the region, where N = number of public
-  # subnet CIDRs supplied. This keeps AZ count in sync with the subnet lists.
-  azs = slice(data.aws_availability_zones.available.names, 0, length(var.public_subnet_cidrs))
+
+  # AZs available in the region AND supported by the GWLB endpoint service.
+  # Intersection preserves the region's AZ ordering (a, b, c, ...).
+  supported_azs = [
+    for az in data.aws_availability_zones.available.names :
+    az if contains(data.aws_vpc_endpoint_service.gwlb.availability_zones, az)
+  ]
+
+  # Use the first N supported AZs, where N = number of public subnet CIDRs.
+  azs = slice(local.supported_azs, 0, length(var.public_subnet_cidrs))
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
