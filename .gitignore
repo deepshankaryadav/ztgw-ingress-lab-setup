@@ -23,8 +23,8 @@ override.tf.json
 *.rsa
 *_rsa
 *_rsa.pub
-ssh_key
-ssh_key.pub
+/ssh_key
+/ssh_key.pub
 
 # OS / editor noise
 .DS_Store
